@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, Link } from 'react-router-dom'
 import Background3D    from './components/Background3D.jsx'
 import Hero             from './components/Hero.jsx'
 import KnowYourself      from './components/KnowYourself.jsx'
@@ -12,6 +13,8 @@ import DailyGuide                    from './components/DailyGuide.jsx'
 import LocationNumbers                 from './components/LocationNumbers.jsx'
 import Glossary                          from './components/Glossary.jsx'
 import Footer        from './components/Footer.jsx'
+import { getRouteByPath } from './data/routes.js'
+import { useSEO } from './utils/useSEO.js'
 
 const SECTIONS = [
   'know-yourself','lucky-numbers','compatibility','name-analyzer',
@@ -76,13 +79,35 @@ function SectionWrapper({ id, activeSection, children }) {
         position:'absolute', top:0, left:0, right:0, height:1,
         background:'linear-gradient(90deg,transparent,rgba(139,92,246,0.4),rgba(6,182,212,0.3),transparent)',
       }} />
+      <div style={{ maxWidth:896, margin:'0 auto', padding:'20px 16px 0' }}>
+        <Link
+          to="/"
+          style={{
+            display:'inline-flex', alignItems:'center', gap:6,
+            fontSize:13, color:'rgba(196,181,253,0.7)', textDecoration:'none',
+          }}
+        >
+          ← All Readings
+        </Link>
+      </div>
       {children}
     </div>
   )
 }
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState(null)
+  const location = useLocation()
+
+  // The active section is now DERIVED FROM THE URL rather than local state.
+  // Visiting /lucky-numbers directly, refreshing the page, or hitting the
+  // browser back/forward buttons all just work, because the URL is the
+  // single source of truth for which section is showing.
+  const activeSection = SECTIONS.includes(location.pathname.replace(/^\/+/, ''))
+    ? location.pathname.replace(/^\/+/, '')
+    : null
+
+  const currentRoute = getRouteByPath(location.pathname)
+  useSEO({ title: currentRoute.title, description: currentRoute.description, path: currentRoute.path })
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -94,14 +119,10 @@ export default function App() {
     return () => io.disconnect()
   }, [activeSection])
 
-  function handleSetSection(id) {
-    setActiveSection(prev => (prev === id ? null : id))
-  }
-
   return (
     <div className="bg-mystic" style={{ minHeight:'100vh', overflowX:'hidden', position:'relative' }}>
       <Background3D />
-      <Hero activeSection={activeSection} setActiveSection={handleSetSection} />
+      <Hero activeSection={activeSection} />
       {SECTIONS.map(id => (
         <SectionWrapper key={id} id={id} activeSection={activeSection}>
           {id === 'know-yourself'    && <KnowYourself    isActive />}

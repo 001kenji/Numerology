@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { GiCrystalBall, GiStaryu, GiHeartKey, GiSpellBook, GiCalendar, GiMagicGate, GiYinYang, GiSunCloud, GiHouse, GiBookCover } from 'react-icons/gi'
 import { FiChevronDown } from 'react-icons/fi'
 
@@ -117,7 +118,7 @@ const FLOATING_NUMS = [
   { n:'6', left:'30%', top:'40%', size:72, opacity:0.04, delay:'4s',   dur:'12s' },
 ]
 
-export default function Hero({ activeSection, setActiveSection }) {
+export default function Hero({ activeSection }) {
   const titleRef = useRef(null)
 
   useEffect(() => {
@@ -215,10 +216,10 @@ export default function Hero({ activeSection, setActiveSection }) {
           const isActive = activeSection === cat.id
 
           return (
-            <button
+            <Link
               key={cat.id}
+              to={isActive ? '/' : `/${cat.id}`}
               onClick={() => {
-                setActiveSection(isActive ? null : cat.id)
                 if (!isActive) {
                   setTimeout(() => {
                     document.getElementById(cat.id)?.scrollIntoView({ behavior:'smooth', block:'start' })
@@ -227,9 +228,11 @@ export default function Hero({ activeSection, setActiveSection }) {
               }}
               className="category-card reveal"
               style={{
+                display:'block',
                 animationDelay: `${cat.delay}ms`,
                 outline: isActive ? `2px solid rgba(139,92,246,0.6)` : 'none',
                 transform: isActive ? 'scale(1.02)' : undefined,
+                textDecoration:'none',
               }}
             >
               {/* Card inner glow on active */}
@@ -265,7 +268,7 @@ export default function Hero({ activeSection, setActiveSection }) {
                   background: cat.accent,
                 }} className="animate-pulse-glow" />
               )}
-            </button>
+            </Link>
           )
         })}
       </div>

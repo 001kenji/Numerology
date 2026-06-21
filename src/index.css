@@ -93,28 +93,22 @@ body {
 }
 
 .glass {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  background: linear-gradient(135deg, rgba(48,42,80,0.55) 0%, rgba(20,18,35,0.55) 100%);
 }
 
 .glass-card {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  background: linear-gradient(135deg, rgba(48,42,80,0.55) 0%, rgba(20,18,35,0.55) 100%);
   border-radius: 1rem;
 }
 
 .glass-strong {
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(255,255,255,0.15);
   box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-  background: linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  background: linear-gradient(135deg, rgba(139,92,246,0.18) 0%, rgba(20,18,35,0.6) 100%);
 }
 
 .neumorphic {
@@ -143,22 +137,14 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Cosmic border with gradient pseudo-element */
+/* Cosmic border — simple translucent border + glow instead of a mask-based
+   gradient pseudo-element. The mask/mask-composite trick we used before is
+   not supported by html2canvas and was rendering as a solid black overlay
+   when sharing charts as images, so it's replaced with this safer approach
+   that looks nearly identical in the browser and captures correctly. */
 .cosmic-border {
   position: relative;
-}
-.cosmic-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(139,92,246,0.6), rgba(6,182,212,0.4), rgba(139,92,246,0.6));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  border: 1px solid rgba(139,92,246,0.35);
 }
 
 /* Input — all states in plain CSS, no @apply variants */
@@ -226,10 +212,8 @@ body {
 .btn-gold:disabled { opacity: 0.7; cursor: not-allowed; transform: scale(1); }
 
 .btn-ghost {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255,255,255,0.10);
-  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  background: linear-gradient(135deg, rgba(48,42,80,0.5) 0%, rgba(20,18,35,0.5) 100%);
   font-weight: 600;
   color: rgba(255,255,255,0.8);
   padding: 0.75rem 1.5rem;
@@ -246,11 +230,9 @@ body {
 .category-card {
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255,255,255,0.10);
   box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  background: linear-gradient(135deg, rgba(48,42,80,0.5) 0%, rgba(20,18,35,0.5) 100%);
   border-radius: 1rem;
   padding: 1.5rem;
   cursor: pointer;
